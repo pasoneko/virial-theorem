@@ -1,0 +1,302 @@
+\documentclass[12pt]{article}
+\usepackage{amssymb}
+\usepackage{epsfig}
+\usepackage{psfrag}
+\usepackage{fullpage}
+\usepackage{color}
+\usepackage{xfrac}
+\usepackage{amsfonts,epsf}
+\usepackage{amsmath,amssymb,
+amscd,amsbsy, bbm, amsthm, enumerate, url}
+\usepackage{wasysym}
+\usepackage{eso-pic}
+\usepackage{pgfplots}
+\usepackage{graphicx}
+\usepackage{xeCJK}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Define custom colors for the IDE look
+\definecolor{mDarkGreen}{rgb}{0,0.6,0}
+\definecolor{mGray}{rgb}{0.5,0.5,0.5}
+\definecolor{mPurple}{rgb}{0.58,0,0.82}
+\definecolor{mBackground}{rgb}{0.97,0.97,0.97}
+
+% Configure the style globally
+\lstset{
+    language=C++,
+    backgroundcolor=\color{mBackground},   
+    commentstyle=\color{mDarkGreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{mGray},
+    stringstyle=\color{mPurple},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\setcounter{MaxMatrixCols}{15}
+
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{question}[thm]{Question}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{DEF}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newenvironment{sol}{\paragraph{Solution:}\color{red}}{\hfill$\square$}
+\newenvironment{grade}{\paragraph{grading:}\color{blue}}{\hfill$\square$}
+
+
+\def\real{{\mathbb R}}
+\def\Natural{\mathbb{N}}
+\def\field{\mathbb{F}}
+\def\Z{\mathbb{Z}}
+\def\integer{\mathbb{Z}}
+\def\dx{\textnormal{dx}}
+\def\dy{\textnormal{dy}}
+\def\dz{\textnormal{dz}}
+\def\dt{\textnormal{dt}}
+\def\ds{\textnormal{ds}}
+\def\dw{\textnormal{dw}}
+\def\Re{\textnormal{Re}}
+\def\Im{\textnormal{Im}}
+\def\Id{\textnormal{Id}}
+\def\exp{\textnormal{exp}}
+\def\dim{\textnormal{dim}}
+\def\interior{\textnormal{interior}}
+\def\NullLA{\textnormal{null}}
+\def\SpanLA{\textnormal{span}}
+\def\range{\textnormal{range}}
+\def\al{\alpha}
+\def\del{\partial}
+\def\Del{\Delta}
+\def\gam{\gamma}
+\def\Gam{\Gamma}
+\def\Om{\Omega}
+\def\ep{\varepsilon}
+\def\lam{\lambda}
+\def\rational{{\mathbb Q}}
+\def\integer{{\mathbb Z}}
+\def\grad{\nabla}
+\def\dne{\textnormal{DNE}}
+\def\coker{\text{coker }}
+
+\def\RP{\mathbb{RP}}
+\def\C{\mathbb C}
+\def\I{\mathcal I}
+\def\M{\mathcal M}
+\def\N{\mathbb N}
+\def\P{\mathcal P}
+\def\R{\mathbb R}
+\def\T{\mathcal T}
+\def\Z{\mathbb Z}
+\def\Q{\mathbb Q}
+\def\F{\mathbb F}
+
+\def\from{\leftarrow}
+
+\def\order{\text{order}}
+
+
+
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\newcommand{\DetTwoTwo}[4]{\begin{vmatrix} #1 &#2\\ #3 &#4 \end{vmatrix}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\lap}[1]{\mathcal{L}\left\{ #1 \right \}}
+\newcommand{\invlap}[1]{  \mathcal{L}^{-1}\left\{ #1 \right\} }
+\newcommand{\ColVecTwo}[2]{\begin{pmatrix} #1\\ #2\end{pmatrix}}
+\newcommand{\ColVecThree}[3]{\begin{pmatrix} #1\\ #2\\ #3\end{pmatrix}}
+\newcommand{\ColVecFour}[4]{\begin{pmatrix} #1\\ #2\\#3 \\ #4\end{pmatrix}}
+\newcommand{\ColVecFive}[5]{\begin{pmatrix} #1\\ #2\\#3 \\ #4 \\#5\end{pmatrix}}
+\newcommand{\ColVecSix}[6]{\begin{pmatrix} #1\\ #2\\#3 \\ #4 \\#5 \\#6\end{pmatrix}}
+\newcommand{\MatrixTwoTwo}[4]{\begin{pmatrix} #1 &#2\\ #3 &#4 \end{pmatrix}}
+\newcommand{\MatrixThreeThree}[9]{\begin{pmatrix} #1 &#2 &#3\\ #4 &#5 &#6\\ #7 &#8 &#9 \end{pmatrix}}
+\newcommand{\inner}[2]{\langle #1 , #2 \rangle}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\spanvect}{\textnormal{span}}
+\newcommand{\union}{\cup}
+\newcommand{\Union}{\bigcup}
+\newcommand{\intersect}{\cap}
+\newcommand{\Intersect}{\bigcap}
+\newcommand{\uvec}{\underline}
+\newcommand{\ang}[1]{\left\langle #1 \right\rangle}
+\newcommand{\im}{\textnormal{im}\ }
+
+
+
+\DeclareMathOperator*{\Limsup}{LIMSUP}
+
+\newcommand{\uline}[1]{\rule[-.02in]{#1 in}{.01in}}
+
+
+\pagestyle{empty}
+\begin{document}
+\AddToShipoutPicture*
+    {\put(500,700){\includegraphics[width=2cm,height=2cm]{img/hashrbownimages.jpg}}}
+{\noindent\Huge\bf  \\
+[0.5\baselineskip] {\fontfamily{cmr}\selectfont  Virial Theorem}         }\\
+[2\baselineskip] % Title
+{ {\bf \fontfamily{cmr}\selectfont PHY422/820: Classical Mechanics}\\ 
+{\textit{\fontfamily{cmr}\selectfont     Fall 2026}}}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+{\large \textsc{Palmer Itomura Wentworth}} % Author name
+\\[1.4\baselineskip]
+
+\section{Introduction}
+
+In this project, we explore the virial theorem, specifically its derivation and consequences to stellar and galactic mechanics. The virial theorem arises from classical mechanical calculations, but remains an important tenet to a wide range of fields and orders of magnitude, ranging from thermodynamics of gases to galaxies. The virial theorem takes various forms depending on the exact force/potential applicable. It also varies in quantum mechanical or relativistic contexts. In this project, we consider only the non-relativistic, non-quantum presentation of the theorem for an inverse-square force, namely gravity.
+
+\section{Derivation}
+
+We begin by defining the \emph{virial}, $G$, for a system of $N$ particles as
+\[
+    G = \sum_{i=1}^N \vec p _i \cdot \vec r_i
+\]
+with momenta $\vec p_i = m_i \dot{\vec r}_i$ and positions $\vec r_i$. We then differentiate with respect to time, obtaining
+\[
+    \frac{dG}{dt} = \sum_{i=1}^N\left( \dot{\vec p}_i \cdot \vec r_i + \vec p_i \cdot \dot{\vec r}_i \right)
+\]
+by the product rule for dot products. Now, we substitute Newton's second law, $\dot{\vec p} = \vec F_i$, and the definition of momentum to obtain
+\[
+    \frac{dG}{dt} = \sum_{i=1}^N \vec F_i \cdot \vec r_i + \sum_{i=1}^N m_i \dot{\vec r}\cdot \dot{\vec r}.
+\]
+We recognize that
+\[
+    \sum_{i=1}^N m_i \dot{\vec r}\cdot \dot{\vec r} = \sum_{i=1}^N m_i \dot{\vec r}^2 = 2T
+\]
+where $T$ is the total kinetic energy. Hence,
+\[
+    \frac{dG}{dt} = 2T + \sum_{i=1}^N \vec F_i \cdot \vec r_i.
+\]
+We define the time-average of a quantity $f$, $\ang{f}$, to be
+\[
+    \ang{f} := \lim_{\tau \to \infty} \frac{1}{\tau} \int_0^\tau f\ dt.
+\]
+Thus for the case of $G$, we have
+\[
+    \ang{\frac{dG}{dt}} = \lim_{\tau \to \infty} \frac{1}{\tau} \int_0^\tau \frac{dG}{dt} dt = \frac{1}{\tau} \left[ G(\tau) - G(0)\right].
+\]
+Equating this to the time average of the right-hand side, we have
+\[
+    \frac{1}{\tau} \left[ G(\tau) - G(0)\right] = 2\ang{T} + \ang{\sum_{i=1}^N \vec F_i \cdot \vec r_i}.
+\]
+Now, we make the assumption that the system remains bound over time, i.e., $r,p<\infty$. This is a reasonable assumption as for an isolated, gravitationally-bound system, $E = T+V <0.$ This places a strict upper bound on the separation distances between particles $r_{ij}$, as $V$ cannot approach 0 without violating $V \le  E$. For instance, we do not observe stars or galaxies to spontaneously dissipate. Therefore, $\max_{t} |G(t)| < \infty$, and we have
+\begin{align*}
+    0 &\le \lim_{\tau \to \infty} \frac{1}{\tau}[ G(\tau) - G(0) ]\\ 
+    &\le \lim_{\tau \to \infty} \frac{1}{\tau} \max_t|G(t)|\\
+    &\le 0.
+\end{align*}
+Thus,
+\[
+    2\ang{T} + \ang{\sum_{i=1}^N \vec F_i \cdot \vec r_i} = 0.
+\]
+Now, since the only force acting on the particles in the system is gravity, we have solely conservative forces, and hence
+\[
+    \vec F_i = - \nabla_i V 
+\]
+with
+\[
+    V(r) = -\frac{GM}{r}.
+\]
+So,
+\[
+    2\ang{T} - \ang{\sum_{i=1}^N \vec r_i \cdot \nabla_iV} = 0.
+\]
+Now, we consider that $V$ is a homogeneous function of degree $-1$, since
+\[
+    V(\lam \vec r_1,\ldots, \lam \vec r_N) = \lam^{-1}V(\vec r_1, \ldots, \vec r_N).
+\]
+Therefore, by Euler's Homogeneous Function Theorem,
+\[
+    \sum^N_{i=1} \vec r_i \cdot \nabla_iV = -1 \cdot V.
+\]
+Substituting back, we obtain our desired form of the virial theorem,
+\[
+    2\ang{T} + \ang{V} = 0.
+\]
+
+\section{Consequences}
+
+Since the total energy $E$ is given by
+\[
+    E = \ang{T} + \ang{V},
+\]
+it follows that
+\[
+    E = -\frac{1}{2} \ang{T} = \ang{V}.
+\]
+Hence, when the system contracts slowly, half the released potential energy becomes kinetic, while half leaves the system, usually as radiation. This is most evident with stars, where we have large amounts of heat radiating away.
+
+Now, consider that for a star composed of an ideal gas, we have
+\[
+    \ang{T} = \frac{3}{2}Nk_B\theta
+\]
+where $N$ is the number of molecules, $k_B$ is Boltzmann's constant, and $\theta$ is the temperature. Taking the derivative of the total energy with respect to the temperature, we find that
+\[
+    \frac{dE}{d\theta} = -\frac{3}{2}Nk_B < 0.
+\]
+Hence, losing energy actually makes the star hotter, meaning that it has a negative heat capacity. This fact explains why stars tend to become hotter as they get older, and many of the oldest stellar clusters that we know are extremely bright and hot.
+
+Now, let us ``weigh" a galaxy cluster. Starting with the virial theorem, we have
+\[
+    2\ang{T} + \ang{V} = 0.
+\]
+Assuming a bound, spherical cluster, we then have
+\[
+    \ang{T} = M\ang{v^2}
+\]
+and
+\[
+    \ang{V} = -\frac{3GM^2}{5R}
+\]
+where here $G$ is the gravitational constant. Now let us assume isotropic velocities, meaning that we assume the objects of the cluster have no preferred direction of motion, and so we have an equal probability of an object moving at a given speed in any direction. Mathematically, this means
+\[
+    f(\vec v) = f(v) 
+\]
+and from galactic mechanics, this gives
+\[
+    \ang{v^2} = 3\sigma
+\]
+where $\sigma$ is the line of sight velocity dispersion; how much the velocities of galaxies vary along our line of sight around their average velocity. Combining the above parts, we obtain an estimate on the total mass of the cluster, given by
+\[
+    M \approx \frac{5\sigma^2R}{G}.
+\]
+
+Now, using the above estimation, let us perform an example calculation on the Coma Cluster. For this cluster, we have $\sigma = 1.0 \times 10^6\ \text{m}\ \text{s}^{-1}$, $R = 2\ \text{Mpc} = 6.2\times 10^{22}\ \text{m}$, and $G = 6.67\times 10^{-11}\ \text{m}^3\ \text{kg}^{-1}\ \text{s}^{-2}$. Substituting, we obtain
+\[
+    M \approx \frac{5(1.0 \times 10^6\ \text{m}\ \text{s}^{-1})^2(6.2\times 10^{22}\ \text{m})}{(6.67\times 10^{-11}\ \text{m}^3\ \text{kg}^{-1}\ \text{s}^{-2})} \approx 4.6\times 10^{45}\ \text{kg}.
+\]
+However, the galaxies only visibly account for around 2-15\% of that mass, leaving around 90\% of the mass unaccounted for. So where is the missing mass? In fact, you might have already guessed- dark matter. This discrepancy was first realized in 1933 by Swiss astronomer Fritz Zwicky, who postulated a ``dark matter" of non-visible mass to account for the significant discrepancy between what was observed and what was calculated from the virial theorem. 
+
+\section{Simulation}
+
+We now compute an $N$-body simulation in Python with $N=500$. We pretend that this is a star, but it is more like a star cluster. We have a very crude and idealized simulation, since a fancy detailed one would require far more computational power than is necessary for a small project. Even a small simulation can illustrate the validity of the virial theorem. We use matplotlib for graphics and use a Plummer model. This also allows us to avoid singularities that arise from small-scale gravitational interactions. As the simulation runs, we can see that the ratio
+\[
+    \frac{2 \ang{T}}{\abs{\ang{V}}} \approx 1
+\]
+even on relatively small ``timescales" and on a crude approximation with discrepancies arising from the Plummer method of simulation.
+
+\section{Beyond}
+
+Finally, it is worth noting that the virial theorem has now extended far beyond just classical mechanics. While there is the aforementioned application to the thermodynamics and the kinetic theory of gases, we also have applications in quantum mechanics, and at relativistic extremes in all areas. For stellar mechanics, the relativistic virial theorem explains the gravitational collapse of stars as they reach their Schwarzschild radius, in addition to the existence and properties of white dwarves and the Chadrasekhar mass. In addition, Zwicky's postulation of dark matter nearly a century ago has only been backed up by observations in nearly every aspect of astronomy, from galactic rotation curves to gravitational lensing. Although we infer the existence of dark matter from nearly every experiment, its exact nature remains unknown to this day.
+
+\section{References}
+
+\begin{enumerate}[]
+    \item Binney, James and Scott Tremaine. \emph{Galactic Dynamics}. 2nd ed., Princeton, 2008.
+    \item Goldstein et al. \textit{Classical Mechanics}. 4th ed., Pearson, 2002.
+    \item Lemos, Nivaldo. \textit{Analytical Mechanics}. Cambridge, 2018.
+    \item Prialnik, Dina. \textit{An Introduction to the Theory of Stellar Structure and Evolution}. 2nd ed., Cambridge, 2000.
+\end{enumerate}
+
+\end{document}
